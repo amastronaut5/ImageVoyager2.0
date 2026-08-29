@@ -1,4 +1,4 @@
-  <?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
  <class>miniprojClass</class>
  <widget class="QMainWindow" name="miniprojClass">
@@ -17,7 +17,7 @@
    </size>
   </property>
   <property name="windowTitle">
-   <string>miniproj</string>
+   <string>Image Voyager</string>
   </property>
   <widget class="QWidget" name="centralWidget">
    <widget class="QLabel" name="imageLabel">

@@ -4,10 +4,18 @@
 
 
 #include <QtWidgets/QMainWindow>
+#include <QtWidgets/QPushButton>
+#include <QtWidgets/QGroupBox>
+#include <QtWidgets/QVBoxLayout>
+#include <QtWidgets/QComboBox>
+#include <QtWidgets/QSlider>
+#include <QtWidgets/QLabel>
 #include "ui_miniproj.h"
 
 #include <opencv2/opencv.hpp>
+#include <opencv2/dnn.hpp>
 #include <stack>
+#include <string>
 
 
 QT_BEGIN_NAMESPACE
@@ -23,6 +31,7 @@ public:
     ~miniproj();
 
 private slots:
+    // Existing operations
     void on_browseButton_clicked();
     void on_blurButton_clicked();
     void on_cropButton_clicked();
@@ -39,23 +48,33 @@ private slots:
     void on_redoButton_clicked();
     void updateImageInfo(const QString& filePath);
 
+    // AI-powered operations
+    void applyAutoEnhance();
+    void applyBackgroundRemoval();
+    void applySuperResolution();
+    void applyStyleTransfer();
+    void applyObjectDetection();
+
 private:
     Ui::miniprojClass *ui;
-    cv::Mat image;
-    int valuex;
-    int valuey;
-    cv::Mat originalImage;
-    cv::Mat preprocessedImage;
-    bool isflipped = false;//checks if image is flipped or not ...
-    bool isgrayscaled = false;
-    std::stack<cv::Mat> undoStack;
-    std::stack<cv::Mat> redoStack;
+    cv::Mat image;                     // The current working image (single source of truth)
+    std::stack<cv::Mat> undoStack;     // Previous states for undo
+    std::stack<cv::Mat> redoStack;     // States popped by undo, for redo
 
-    void saveCurrentState();  // Save current image state to undo stack
+    // AI UI widgets
+    QComboBox* styleCombo = nullptr;
+    QComboBox* superResScaleCombo = nullptr;
+    QSlider* enhanceStrengthSlider = nullptr;
 
-    
-
+    void saveCurrentState();           // Push current image to undo stack before modifying
     void displayImage(const cv::Mat& img);
+    void setupAIPanel();               // Create AI feature buttons programmatically
+
+    // AI helper methods
+    cv::Mat applyCLAHE(const cv::Mat& input);
+    cv::Mat autoWhiteBalance(const cv::Mat& input);
+    cv::Mat boostSaturation(const cv::Mat& input, double factor);
+    std::string getModelsPath();       // Returns path to resources/models/ directory
 };
 
 #endif // !MINIPROJ_H

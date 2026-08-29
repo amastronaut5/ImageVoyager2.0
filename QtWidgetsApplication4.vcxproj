@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|x64">
@@ -60,10 +60,12 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
-    <IncludePath>C:\opencv\build\include;$(IncludePath)</IncludePath>
-    <LibraryPath>C:\opencv\build\x64\vc16\lib;$(LibraryPath)</LibraryPath>
+    <IncludePath>C:\Program Files\opencv\build\include;$(IncludePath)</IncludePath>
+    <LibraryPath>C:\Program Files\opencv\build\x64\vc16\lib;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <IncludePath>C:\Program Files\opencv\build\include;$(IncludePath)</IncludePath>
+    <LibraryPath>C:\Program Files\opencv\build\x64\vc16\lib;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <Link>
@@ -102,6 +104,19 @@
     <QtRcc Include="miniproj.qrc" />
     <QtUic Include="miniproj.ui" />
     <QtMoc Include="miniproj.h" />
+    <QtMoc Include="core\ImageDocument.h" />
+    <ClInclude Include="core\ImageOperation.h" />
+    <ClInclude Include="core\OperationRegistry.h" />
+    <ClInclude Include="operations\BlurOperation.h" />
+    <ClInclude Include="operations\CropOperation.h" />
+    <ClInclude Include="operations\FlipOperation.h" />
+    <ClInclude Include="operations\ColorAdjustOperations.h" />
+    <ClInclude Include="operations\ai\AutoEnhanceOperation.h" />
+    <ClInclude Include="operations\ai\BackgroundRemovalOperation.h" />
+    <ClInclude Include="operations\ai\StyleTransferOperation.h" />
+    <ClInclude Include="operations\ai\SuperResolutionOperation.h" />
+    <ClInclude Include="operations\ai\ObjectDetectionOperation.h" />
+    <ClCompile Include="core\ImageDocument.cpp" />
     <ClCompile Include="miniproj.cpp" />
     <ClCompile Include="main.cpp" />
   </ItemGroup>
